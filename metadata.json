@@ -1,6 +1,6 @@
 {
   "name": "CSM Dashboard Distro",
-  "description": "A customer success management dashboard for a distribution company.",
+  "description": "A Customer Success dashboard for DISTRO to track customer health, engagement, MRR, and NPS across Enterprise, Growth, and Starter tiers, featuring an AI CSM Assistant widget.",
   "requestFramePermissions": [],
   "majorCapabilities": []
 }

@@ -28,13 +28,13 @@ export default function UsersAndProductView() {
       <div className="bg-white rounded-xl border border-gray-100 shadow-sm overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-left">
-            <thead className="bg-[#F9FAFA] border-b border-gray-100 text-xs font-semibold text-gray-400 uppercase tracking-wider">
+            <thead className="bg-[#F9FAFA] border-b border-gray-100 text-[10px] md:text-xs font-semibold text-gray-400 uppercase tracking-wider">
               <tr>
-                <th className="px-6 py-4">Company</th>
-                <th className="px-6 py-4">Key Champion</th>
-                <th className="px-6 py-4">Licenses (Active/Total)</th>
-                <th className="px-6 py-4">Features Used</th>
-                <th className="px-6 py-4 text-right">Engagement</th>
+                <th className="px-4 md:px-6 py-4">Company</th>
+                <th className="px-4 md:px-6 py-4 hidden sm:table-cell">Key Champion</th>
+                <th className="px-4 md:px-6 py-4 hidden md:table-cell">Licenses</th>
+                <th className="px-4 md:px-6 py-4 hidden lg:table-cell">Features</th>
+                <th className="px-4 md:px-6 py-4 text-right">Engagement</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-gray-50 border-t border-gray-100">
@@ -45,48 +45,47 @@ export default function UsersAndProductView() {
                   transition={{ delay: idx * 0.05 < 1 ? idx * 0.05 : 0 }}
                   key={customer.id} 
                   onClick={() => setSelectedCustomer(customer)}
-                  className="hover:bg-gray-50/50 transition-colors cursor-pointer"
+                  className="hover:bg-gray-50/50 transition-colors cursor-pointer text-xs md:text-sm"
                 >
-                  <td className="px-6 py-4">
-                     <div className="flex items-center gap-3">
-                       <div className="w-10 h-10 rounded-lg bg-gray-100 border border-gray-200 flex items-center justify-center shrink-0">
-                         <Building size={18} className="text-gray-500" />
+                  <td className="px-4 md:px-6 py-4 text-xs md:text-sm">
+                     <div className="flex items-center gap-2 md:gap-3">
+                       <div className="w-8 h-8 md:w-10 md:h-10 rounded-lg bg-gray-100 border border-gray-200 flex items-center justify-center shrink-0 hidden xs:flex">
+                         <Building size={16} className="text-gray-500" />
                        </div>
-                       <div>
-                         <div className="font-semibold text-gray-900 flex items-center gap-2">
-                           {customer.name}
-                           <span className={`px-1.5 py-0.5 rounded text-[10px] font-bold uppercase tracking-wide
+                       <div className="min-w-0">
+                         <div className="font-semibold text-gray-900 flex flex-wrap items-center gap-1 md:gap-2">
+                           <span className="truncate">{customer.name}</span>
+                         </div>
+                         <div className="text-[10px] md:text-xs text-gray-500 flex items-center gap-1 mt-0.5">
+                           <span className={`px-1.5 py-0.5 rounded text-[8px] md:text-[10px] font-bold uppercase tracking-wide
                              ${customer.tier === 'Enterprise' ? 'bg-purple-100 text-purple-700' : 
                                customer.tier === 'Growth' ? 'bg-blue-100 text-blue-700' : 
                                'bg-gray-100 text-gray-600'}`
                            }>
                              {customer.tier}
                            </span>
+                           <span className="hidden sm:inline">| MRR: ${customer.mrr.toLocaleString()}</span>
                          </div>
-                         <div className="text-xs text-gray-500">MRR: ${customer.mrr.toLocaleString()}</div>
                        </div>
                      </div>
                   </td>
-                  <td className="px-6 py-4">
+                  <td className="px-4 md:px-6 py-4 hidden sm:table-cell">
                      <div className="flex flex-col">
-                        <span className="text-sm font-medium text-gray-900 flex items-center gap-1">
+                        <span className="text-xs md:text-sm font-medium text-gray-900 flex items-center gap-1">
                           {customer.keyChampion.name}
                         </span>
-                        <span className="text-xs text-gray-500 flex items-center gap-1 mt-0.5">
-                          <Briefcase size={12} /> {customer.keyChampion.role}
-                        </span>
-                        <span className="text-xs text-gray-400 flex items-center gap-1 mt-0.5">
-                          <Mail size={12} /> {customer.keyChampion.email}
+                        <span className="text-[10px] md:text-xs text-gray-500 flex items-center gap-1 mt-0.5">
+                          <Briefcase size={10} /> {customer.keyChampion.role}
                         </span>
                      </div>
                   </td>
-                  <td className="px-6 py-4">
+                  <td className="px-4 md:px-6 py-4 hidden md:table-cell">
                      <div className="flex items-center gap-3">
-                       <div className="w-16">
-                         <span className="text-sm font-semibold text-gray-900">{customer.productUsage.activeUsers}</span>
-                         <span className="text-xs text-gray-400"> / {customer.productUsage.totalLicenses}</span>
+                       <div className="w-14">
+                         <span className="text-xs md:text-sm font-semibold text-gray-900">{customer.productUsage.activeUsers}</span>
+                         <span className="text-[10px] md:text-xs text-gray-400"> / {customer.productUsage.totalLicenses}</span>
                        </div>
-                       <div className="flex-1 w-24 h-2 bg-gray-100 rounded-full overflow-hidden">
+                       <div className="flex-1 w-16 md:w-20 lg:w-24 h-1.5 bg-gray-100 rounded-full overflow-hidden">
                          <div 
                            className={`h-full rounded-full ${
                              (customer.productUsage.activeUsers / customer.productUsage.totalLicenses) > 0.7 ? 'bg-green-500' :
@@ -97,18 +96,19 @@ export default function UsersAndProductView() {
                        </div>
                      </div>
                   </td>
-                  <td className="px-6 py-4">
-                     <div className="text-sm font-medium text-gray-700">
+                  <td className="px-4 md:px-6 py-4 hidden lg:table-cell">
+                     <div className="text-xs md:text-sm font-medium text-gray-700">
                         {customer.productUsage.featuresAdopted} <span className="text-gray-400 font-normal text-xs">/ 10</span>
                      </div>
                   </td>
-                  <td className="px-6 py-4 text-right">
-                     <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium border border-gray-200 bg-gray-50">
-                       <Activity size={12} className={customer.engagementScore > 70 ? 'text-green-500' : customer.engagementScore > 40 ? 'text-yellow-500' : 'text-red-500'} />
-                       {customer.engagementScore}/100
+                  <td className="px-4 md:px-6 py-4 text-right">
+                     <div className="inline-flex items-center gap-1 px-2 py-0.5 md:px-2.5 md:py-1 rounded-full text-[10px] md:text-xs font-medium border border-gray-200 bg-gray-50">
+                       <Activity size={10} className={customer.engagementScore > 70 ? 'text-green-500' : customer.engagementScore > 40 ? 'text-yellow-500' : 'text-red-500'} />
+                       {customer.engagementScore}
                      </div>
                   </td>
-                </motion.tr>
+              {/* Added to close the map function */}
+              </motion.tr>
               ))}
             </tbody>
           </table>

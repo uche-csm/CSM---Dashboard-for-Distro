@@ -76,15 +76,15 @@ export default function CsmWorkloadView() {
         <div className="p-5 border-b border-gray-100 flex items-center justify-between">
            <h3 className="text-gray-800 font-semibold">Team Portfolio Summary</h3>
         </div>
-        <div className="overflow-x-auto">
+        <div className="overflow-x-auto no-scrollbar">
           <table className="w-full text-left">
-            <thead className="bg-[#F9FAFA] border-b border-gray-100 text-xs font-semibold text-gray-400 uppercase tracking-wider">
+            <thead className="bg-[#F9FAFA] border-b border-gray-100 text-[10px] md:text-xs font-semibold text-gray-400 uppercase tracking-wider">
               <tr>
-                <th className="px-6 py-4">CSM Name</th>
-                <th className="px-6 py-4">Total Accounts</th>
-                <th className="px-6 py-4">Managed MRR</th>
-                <th className="px-6 py-4">At-Risk Ratio</th>
-                <th className="px-6 py-4 text-right">Performance Context</th>
+                <th className="px-4 md:px-6 py-4">CSM Name</th>
+                <th className="px-4 md:px-6 py-4">Accounts</th>
+                <th className="px-4 md:px-6 py-4 hidden sm:table-cell">Managed MRR</th>
+                <th className="px-4 md:px-6 py-4 hidden md:table-cell">At-Risk Ratio</th>
+                <th className="px-4 md:px-6 py-4 text-right">Context</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-gray-50 border-t border-gray-100">
@@ -94,35 +94,40 @@ export default function CsmWorkloadView() {
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: 0.2 + (idx * 0.1) }}
                   key={csm.name} 
-                  className="hover:bg-gray-50/50"
+                  className="hover:bg-gray-50/50 text-xs md:text-sm"
                 >
-                  <td className="px-6 py-4">
-                     <div className="flex items-center gap-3">
-                       <div className="w-8 h-8 rounded-full bg-primary/10 text-primary flex items-center justify-center font-bold text-xs shrink-0">
+                  <td className="px-4 md:px-6 py-4">
+                     <div className="flex items-center gap-2 md:gap-3">
+                       <div className="w-7 h-7 md:w-8 md:h-8 rounded-full bg-primary/10 text-primary flex items-center justify-center font-bold text-[10px] md:text-xs shrink-0">
                          {csm.name.split(' ').map(n => n[0]).join('')}
                        </div>
-                       <span className="font-semibold text-gray-900">{csm.name}</span>
+                       <span className="font-semibold text-gray-900 truncate max-w-[80px] md:max-w-none">{csm.name}</span>
                      </div>
                   </td>
-                  <td className="px-6 py-4 text-gray-600 font-medium">{csm.accounts}</td>
-                  <td className="px-6 py-4 font-mono font-medium text-gray-900">{formatCurrency(csm.mrr)}</td>
-                  <td className="px-6 py-4">
+                  <td className="px-4 md:px-6 py-4">
+                    <div className="flex flex-col">
+                      <span className="text-gray-600 font-medium">{csm.accounts}</span>
+                      <span className="sm:hidden text-[10px] text-gray-400 font-mono mt-0.5">{formatCurrency(csm.mrr)}</span>
+                    </div>
+                  </td>
+                  <td className="px-4 md:px-6 py-4 font-mono font-medium text-gray-900 hidden sm:table-cell">{formatCurrency(csm.mrr)}</td>
+                  <td className="px-4 md:px-6 py-4 hidden md:table-cell">
                      <div className="flex items-center gap-2">
                         <span className={`font-semibold ${csm.atRisk > 5 ? 'text-red-600' : 'text-gray-600'}`}>{csm.atRisk}</span>
                         <span className="text-gray-400 text-xs">/ {csm.accounts}</span>
                      </div>
                   </td>
-                  <td className="px-6 py-4 text-right">
+                  <td className="px-4 md:px-6 py-4 text-right">
                      {csm.atRisk > 6 ? (
-                       <span className="inline-flex items-center px-2 py-1 bg-red-50 text-red-700 text-xs font-medium rounded-md">
-                         High Risk Load
+                       <span className="inline-flex items-center px-2 py-0.5 md:py-1 bg-red-50 text-red-700 text-[10px] md:text-xs font-medium rounded-md whitespace-nowrap">
+                         Risk Load
                        </span>
                      ) : csm.accounts > 30 ? (
-                       <span className="inline-flex items-center px-2 py-1 bg-yellow-50 text-yellow-700 text-xs font-medium rounded-md">
-                         High Volume
+                       <span className="inline-flex items-center px-2 py-0.5 md:py-1 bg-yellow-50 text-yellow-700 text-[10px] md:text-xs font-medium rounded-md whitespace-nowrap">
+                         High Vol
                        </span>
                      ) : (
-                       <span className="inline-flex items-center px-2 py-1 bg-green-50 text-green-700 text-xs font-medium rounded-md">
+                       <span className="inline-flex items-center px-2 py-0.5 md:py-1 bg-green-50 text-green-700 text-[10px] md:text-xs font-medium rounded-md whitespace-nowrap">
                          Balanced
                        </span>
                      )}
