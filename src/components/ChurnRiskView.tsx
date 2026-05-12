@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { MOCK_CUSTOMERS, Customer } from '../data/mockData';
-import { motion } from 'motion/react';
+import { motion } from 'framer-motion';
 import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip, Legend, BarChart, Bar, XAxis, YAxis, CartesianGrid } from 'recharts';
 import { AlertTriangle, TrendingDown } from 'lucide-react';
 import AccountModal from './AccountModal';

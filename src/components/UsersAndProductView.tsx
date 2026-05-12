@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { MOCK_CUSTOMERS, Customer } from '../data/mockData';
-import { motion } from 'motion/react';
+import { motion } from 'framer-motion';
 import { Users, Briefcase, Mail, Building, Activity } from 'lucide-react';
 import AccountModal from './AccountModal';
 

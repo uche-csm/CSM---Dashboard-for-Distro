@@ -1,6 +1,6 @@
 import React, { useMemo } from 'react';
 import { MOCK_CUSTOMERS } from '../data/mockData';
-import { motion } from 'motion/react';
+import { motion } from 'framer-motion';
 import { PieChart as RechartsPieChart, Pie, Cell, BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Legend, LineChart, Line } from 'recharts';
 
 const COLORS = ['#0B5C53', '#00D084', '#60A5FA', '#FBBF24', '#F87171'];
@@ -76,7 +76,7 @@ export default function AnalyticsView() {
          <h2 className="text-xl font-semibold text-gray-900">Analytics Overview</h2>
          <div className="flex gap-2">
             <select className="bg-white border border-gray-200 rounded-lg px-3 py-1.5 text-sm font-medium outline-none shadow-sm">
-              <span className="text-gray-600">All Tiers</span>
+              <option value="all">All Tiers</option>
             </select>
          </div>
       </div>

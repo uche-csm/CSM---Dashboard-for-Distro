@@ -26,7 +26,7 @@ export default function AssistantView({ onClose }: { onClose?: () => void }) {
     try {
       const ai = getGeminiAI();
       const chat = ai.chats.create({
-        model: "gemini-3.1-pro-preview",
+        model: "gemini-3-flash-preview",
         config: {
           systemInstruction: `You are an expert Enterprise Customer Success Manager acting as an AI assistant.
           You help CS Leaders build processes, write engagement emails, and analyze account health.

@@ -1,7 +1,7 @@
 import React from 'react';
 import { Customer } from '../data/mockData';
 import { X, Building, User, Mail, Briefcase, Activity, AlertCircle, AlertTriangle, CheckCircle2, ChevronRight, MessageSquare, Plus } from 'lucide-react';
-import { motion, AnimatePresence } from 'motion/react';
+import { motion, AnimatePresence } from 'framer-motion';
 
 interface AccountModalProps {
   customer: Customer | null;
